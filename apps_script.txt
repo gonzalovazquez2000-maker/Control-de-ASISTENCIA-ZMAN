@@ -1,0 +1,67 @@
+========== INSTRUCCIONES DE BACKEND (GOOGLE SHEETS) ==========
+
+PASO 1: En tu documento de Google Sheets, asegúrate de tener dos pestañas con los nombres:
+- "Staff" (Títulos A1 a D1: NOMBRE, PIN, PUESTO, ESTADO)
+- "Registros" (Títulos A1 a F1: ID_FICHADA, NOMBRE, FECHA, ACCION, HORA, PIN VERIF)
+
+PASO 2: Ve arriba en el menú a -> Extensiones -> "Apps Script"
+
+PASO 3: Borra todo el código que haya allí y PEGA EL SIGUIENTE CÓDIGO:
+
+function doPost(e) {
+  try {
+    // Tomamos la pestaña Registros
+    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Registros");
+    
+    // Parseamos los datos JSON que nos envía la tablet
+    var data = JSON.parse(e.postData.contents);
+    
+    // Insertamos la fila EXACTAMENTE en el orden estipulado.
+    sheet.appendRow([
+      data.id_fichada, 
+      data.nombre, 
+      data.fecha, 
+      data.accion, 
+      data.hora, 
+      data.pin_verif
+    ]);
+    
+    return ContentService.createTextOutput(JSON.stringify({"status": "success"}))
+                          .setMimeType(ContentService.MimeType.JSON);
+  } catch(error) {
+    return ContentService.createTextOutput(JSON.stringify({"status": "error", "message": error.toString()}))
+                          .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+// Esta función devuelve a la App la lista del Staff Activo cuando hagamos llamadas GET futuras.
+function doGet(e) {
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheetByName("Staff");
+  var data = sheet.getDataRange().getValues();
+  
+  var result = [];
+  // iteramos desde i=1 para saltear la fila de los títulos
+  for(var i = 1; i < data.length; i++) {
+    var row = data[i];
+    
+    // Si la Columna D (ESTADO, índice 3) es "ACTIVO"
+    if (row[3] === "ACTIVO") { 
+      result.push({
+        nombre: row[0],
+        pin: row[1]
+      });
+    }
+  }
+  
+  return ContentService.createTextOutput(JSON.stringify(result))
+                        .setMimeType(ContentService.MimeType.JSON);
+}
+
+PASO 4: Publicar el Backend
+- Clickea en "Implementar" (Botón azul arriba a la derecha).
+- Selecciona "Nueva Implementación".
+- En tipo (icono de ruedita), selecciona "Aplicación Web".
+- Configuración: "Ejecutar como: Usuario que accede a la aplicación web (o Tu cuenta)". 
+  ***IMPORTANTE: En "Quién tiene acceso", selecciona "Cualquier persona".***
+- Haz clic en "Implementar" y autoriza los permisos si te lo pide Google.
+- Copia la URL de Aplicación Web que te entrega al final. Esa URL deberás pegarla en el archivo 'app.js' en la variable APPS_SCRIPT_URL cuando quieras usar la base real.

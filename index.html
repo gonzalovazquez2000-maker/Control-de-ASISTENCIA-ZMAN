@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zman - Control de Asistencia</title>
+    <!-- Favicon / Font / Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Logo Superior -->
+    <div class="logo-area">
+        <img src="logo.png" alt="Zman Coffee Logo" class="main-logo">
+    </div>
+
+    <!-- Tarjeta Principal -->
+    <div class="card">
+        <h2>BIENVENIDO</h2>
+
+        <!-- Toggle Switch Entrada / Salida -->
+        <div class="toggle-container">
+            <input type="radio" id="rad-in" name="action_type" value="ENTRADA" checked>
+            <label for="rad-in">ENTRADA</label>
+
+            <input type="radio" id="rad-out" name="action_type" value="SALIDA">
+            <label for="rad-out">SALIDA</label>
+        </div>
+
+        <!-- Selector de Empleado -->
+        <div class="input-wrapper">
+            <span class="material-symbols-outlined icon">person</span>
+            <input type="text" id="employee-select" placeholder="Nombre" autocomplete="off">
+        </div>
+
+        <!-- Input de PIN -->
+        <div class="input-wrapper">
+            <span class="material-symbols-outlined icon">lock</span>
+            <!-- Nota: En la imagen mock dice "PIM", asumo que fue error de tipeo, coloco "PIN" -->
+            <input type="password" id="pin-input" inputmode="numeric" pattern="[0-9]*" placeholder="PIN" maxlength="4">
+        </div>
+
+        <!-- Botón de Confirmación -->
+        <button id="btn-confirm" class="btn-confirm">confirmar</button>
+    </div>
+
+    <!-- Pie de página -->
+    <div class="footer">
+        TIEMPO DE CAFÉ <span class="material-symbols-outlined" style="font-size: 1rem; vertical-align: middle;">coffee_maker</span>
+    </div>
+
+    <!-- Notificaciones (Toasts) -->
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- Mascotas (Sellos) -->
+    <div class="mascot-container left">
+        <img src="sello.png" alt="Sello Zman Izquierdo" class="mascot-img">
+    </div>
+    <div class="mascot-container right">
+        <img src="sello.png" alt="Sello Zman Derecho" class="mascot-img">
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
